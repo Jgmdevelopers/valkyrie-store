@@ -59,6 +59,59 @@ function whatsappLink(p, variant) {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(label)}`;
 }
 
+function renderPromotionalCategories() {
+  const categoryGrid = document.querySelector(".category-grid");
+
+  const previousTiles = new Map(
+    Array.from(
+      categoryGrid.querySelectorAll("[data-categoria]"),
+      (tile) => [tile.dataset.categoria, tile],
+    ),
+  );
+
+  const categories = [
+    ...new Set(products.map((p) => p.categoria).filter(Boolean)),
+  ];
+
+  if (selectedCategory !== "Todos" && !categories.includes(selectedCategory)) {
+    selectedCategory = "Todos";
+  }
+
+  const tiles = categories.map((category) => {
+    const previous = previousTiles.get(category);
+
+    if (previous) return previous;
+
+    const tile = el("a", "category-tile");
+    tile.href = "#catalogo";
+    tile.dataset.categoria = category;
+
+    const symbol = el("span", "category-symbol", "◇");
+    symbol.setAttribute("aria-hidden", "true");
+
+    const description = category === "Calzado"
+      ? "Zapatillas, zapatos y más"
+      : "Descubrí los productos de esta categoría";
+
+    tile.append(
+      symbol,
+      el("strong", "", category.toLocaleUpperCase("es-AR")),
+      el("small", "", description),
+    );
+
+    return tile;
+  });
+
+  categoryGrid.replaceChildren(...tiles);
+
+  categoryGrid.style.setProperty(
+    "--category-columns",
+    String(Math.max(1, Math.min(3, categories.length))),
+  );
+
+  categoryGrid.closest(".categories").hidden = categories.length === 0;
+}
+
 function renderFilters() {
   filterContainer.replaceChildren();
   const categories = [
@@ -75,7 +128,14 @@ function renderFilters() {
     button.setAttribute("aria-pressed", String(selectedCategory === cat));
     button.addEventListener("click", () => {
       selectedCategory = cat;
-      renderFilters();
+
+      filterContainer.querySelectorAll("button").forEach((filter) => {
+        const active = filter === button;
+
+        filter.classList.toggle("active", active);
+        filter.setAttribute("aria-pressed", String(active));
+      });
+
       renderProducts();
     });
     filterContainer.append(button);
@@ -462,6 +522,7 @@ async function iniciarTienda() {
 
       products = resultado.validos;
 
+      renderPromotionalCategories();
       renderFilters();
       renderProducts();
       openFromHash();
@@ -475,10 +536,12 @@ async function iniciarTienda() {
 
 iniciarTienda();
 
-document.querySelectorAll("[data-categoria]").forEach((anchor) =>
-  anchor.addEventListener("click", () => {
-    selectedCategory = anchor.dataset.categoria;
-    renderFilters();
-    renderProducts();
-  }),
-);
+document.querySelector(".category-grid").addEventListener("click", (event) => {
+  const anchor = event.target.closest("[data-categoria]");
+
+  if (!anchor) return;
+
+  selectedCategory = anchor.dataset.categoria;
+  renderFilters();
+  renderProducts();
+});

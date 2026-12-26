@@ -851,3 +851,141 @@ test("Limita la altura de las fotografías del detalle en móvil", async ({
     await page.locator("#close-detail").click();
   }
 });
+
+for (const modo of [
+  { nombre: "normal", query: "", cantidad: 3 },
+  { nombre: "demo", query: "?demo=1", cantidad: 4 },
+]) {
+
+  test(`GMS-H006 | Categorias coherentes en modo ${modo.nombre}`, async ({ page }) => {
+
+    await page.goto(`${urlBase}/${modo.query}`);
+
+    await expect(page.locator("#product-grid .product"))
+      .toHaveCount(modo.cantidad);
+
+    const categorias = [
+      ...new Set(
+        await page.locator("#product-grid .product-category")
+          .allTextContents()
+      )
+    ].sort();
+
+    const promocionadas = await page
+      .locator("[data-categoria]")
+      .evaluateAll(
+        elementos => elementos.map(el => el.dataset.categoria)
+      );
+
+    expect(promocionadas.sort()).toEqual(categorias);
+
+    for (const categoria of categorias) {
+
+      await page.locator(
+        `[data-categoria="${categoria}"]`
+      ).click();
+
+      await expect(
+        page.locator("#filters button[aria-pressed='true']")
+      ).toHaveText(categoria);
+
+      expect(
+        await page.locator("#product-grid .product").count()
+      ).toBeGreaterThan(0);
+
+      await expect(page.locator("#empty-state")).toBeHidden();
+
+    }
+  });
+
+  test(`GMS-H010 | Foco de filtros en modo ${modo.nombre}`, async ({ page }) => {
+
+    await page.goto(`${urlBase}/${modo.query}`);
+
+    await expect(page.locator("#product-grid .product"))
+      .toHaveCount(modo.cantidad);
+
+    const filtro = page.locator("#filters")
+      .getByRole("button", {
+        name: "Ropa nueva",
+        exact: true
+      });
+
+    await filtro.focus();
+    await page.keyboard.press("Enter");
+
+    await expect(filtro).toHaveAttribute("aria-pressed", "true");
+    await expect(filtro).toBeFocused();
+
+    await page.keyboard.press("Tab");
+
+    await expect(page.locator("#filters button").nth(2))
+      .toBeFocused();
+
+  });
+}
+
+for (const ancho of [390, 360]) {
+
+  for (const producto of [
+    "Remera básica negra de mujer",
+    "Vestido negro evasé con lazo",
+    "Zapatillas urbanas negras con cordones",
+    "Zapatos de vestir negros tipo mocasín"
+  ]) {
+
+    test(`GMS-H008 | ${ancho}px | ${producto}`, async ({ page }) => {
+
+      await page.setViewportSize({
+        width: ancho,
+        height: ancho === 390 ? 844 : 800
+      });
+
+      await page.goto(`${urlBase}/?demo=1`);
+
+      await expect(page.locator("#product-grid .product"))
+        .toHaveCount(4);
+
+      await page.locator("#product-grid .product")
+        .filter({ hasText: producto })
+        .getByRole("button", { name: "Ver producto" })
+        .click();
+
+      const imagen = page.locator(".detail-photo img");
+
+      await expect(imagen).toBeVisible();
+
+      await expect.poll(
+        () => imagen.evaluate(el => el.naturalWidth)
+      ).toBeGreaterThan(0);
+
+      const resultado = await imagen.evaluate(el => {
+
+        const i = el.getBoundingClientRect();
+
+        const c = el.closest(".detail-photo")
+          .getBoundingClientRect();
+
+        return {
+          alturaContenedor: Math.round(c.height),
+          alturaImagen: Math.round(i.height),
+          dentro:
+            i.top >= c.top - 1 &&
+            i.bottom <= c.bottom + 1 &&
+            i.left >= c.left - 1 &&
+            i.right <= c.right + 1
+        };
+
+      });
+
+      console.log(producto, ancho, resultado);
+
+      expect(resultado.alturaContenedor)
+        .toBeLessThanOrEqual(261);
+
+      expect(resultado.dentro).toBe(true);
+
+    });
+
+  }
+}
