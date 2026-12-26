@@ -1,5 +1,9 @@
 # Valkyrie Store — catálogo estático
 
+**Versión del código:** 1.0.2.
+
+[Historial de cambios](CHANGELOG.md)
+
 Landing page responsive en HTML, CSS y JavaScript, sin backend ni dependencias de compilación. Los productos actuales son **ejemplos ficticios**, no artículos reales ni precios de Pamela.
 
 ## Probar localmente

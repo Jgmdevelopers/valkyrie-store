@@ -1,0 +1,36 @@
+# Historial de cambios
+
+## v1.0.2
+
+Validación local: 26/12/2026.
+
+### Correcciones
+
+- GMS-H006: categorías promocionales coherentes con el catálogo activo.
+- GMS-H008: dimensionamiento correcto de fotografías verticales en móviles.
+- GMS-H010: preservación del foco de teclado al seleccionar filtros.
+
+### Calidad
+
+- 15 pruebas unitarias aprobadas.
+- 55 pruebas Playwright aprobadas.
+- Validación del catálogo aprobada.
+- Incorporación de 12 escenarios de regresión.
+- Comparación visual favorable de las correcciones.
+
+### Compatibilidad
+
+- Identidad visual existente preservada.
+- Sin cambios en productos ni fotografías.
+- Sin actualización de dependencias.
+- Sin incorporación de backend ni integraciones externas.
+- Modo demostración con WhatsApp deshabilitado.
+
+## v1.0.1
+
+Línea base: commit 9730857.
+
+- Catálogo estático responsive.
+- Modo normal y demostración.
+- Búsqueda, filtros, variantes y fichas compartibles.
+- 58 pruebas automatizadas aprobadas en la regresión del 24/12/2026.
