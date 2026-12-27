@@ -1,6 +1,6 @@
 {
   "name": "valkyrie-store",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Landing page responsive en HTML, CSS y JavaScript, sin backend ni dependencias de compilación. Los productos actuales son **ejemplos ficticios**, no artículos reales ni precios de Pamela.",
   "main": "script.js",
   "scripts": {
