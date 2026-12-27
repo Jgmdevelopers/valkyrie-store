@@ -1,5 +1,6 @@
 :root {
   color-scheme: dark;
+  --header-scroll-offset: 90px;
 
   /* Colores efectivos de la versión actual */
   --black: #080808;
@@ -18,6 +19,7 @@
 }
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-scroll-offset);
 }
 body {
   margin: 0;
@@ -58,7 +60,8 @@ input:focus-visible {
   padding: 14px max(5vw, 20px);
   background: #0b0b0b;
   border-bottom: 1px solid #292929;
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 5;
 }
 .brand,
@@ -603,6 +606,10 @@ footer {
   margin: 0;
 }
 @media (max-width: 900px) {
+  :root {
+    --header-scroll-offset: 120px;
+  }
+
   .topbar {
     flex-wrap: wrap;
     column-gap: 16px;

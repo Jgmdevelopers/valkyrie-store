@@ -1,5 +1,30 @@
 # Historial de cambios
 
+## v1.0.3
+
+Validación local: 27/12/2026.
+
+### Correcciones
+
+- GMS-HF-001: encabezado persistente durante el desplazamiento.
+- Compensación responsive para navegación mediante anclas.
+- Se conserva el desplazamiento natural del aviso de demostración.
+
+### Calidad
+
+- 15 pruebas unitarias aprobadas.
+- 63 pruebas Playwright aprobadas.
+- Ocho escenarios nuevos de navegación persistente.
+- Validación del catálogo aprobada.
+- Comparación visual favorable en cuatro resoluciones.
+- Doce capturas de evidencia.
+
+### Compatibilidad
+
+- Sin cambios en HTML, JavaScript, productos ni fotografías.
+- Sin actualización de dependencias.
+- Identidad visual y funcionalidades comerciales preservadas.
+
 ## v1.0.2
 
 Validación local: 26/12/2026.

@@ -1,6 +1,6 @@
 # Valkyrie Store — catálogo estático
 
-**Versión del código:** 1.0.2.
+**Versión del código:** 1.0.3.
 
 [Historial de cambios](CHANGELOG.md)
 
