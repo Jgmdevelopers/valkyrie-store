@@ -1,5 +1,31 @@
 # Historial de cambios
 
+## v1.0.4
+
+Validación local: 27/12/2026.
+
+### Refinamiento
+
+- GMS-HF-002: eliminación de la acción redundante Explorar.
+- Marca centrada en tablet y móvil.
+- Navegación simplificada en escritorio.
+- Conservación del encabezado persistente.
+
+### Calidad
+
+- 15 pruebas unitarias aprobadas.
+- 63 pruebas Playwright aprobadas.
+- Cuatro escenarios responsive actualizados.
+- Validación del catálogo aprobada.
+- Ocho capturas comparativas.
+- Revisión visual favorable.
+
+### Compatibilidad
+
+- Sin cambios en JavaScript, productos ni fotografías.
+- Sin cambios de dependencias.
+- Identidad visual y modo demostración preservados.
+
 ## v1.0.3
 
 Validación local: 27/12/2026.

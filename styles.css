@@ -106,17 +106,6 @@ input:focus-visible {
 .footer-brand:hover {
   color: #a2a2a2;
 }
-.header-cta {
-  border: 1px solid #5a5a5a;
-  padding: 11px 17px;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: 700;
-}
-.header-cta:hover {
-  background: var(--accent);
-}
 
 .hero-content {
   padding: 105px 20px 110px max(7vw, 22px);
@@ -612,6 +601,7 @@ footer {
 
   .topbar {
     flex-wrap: wrap;
+    justify-content: center;
     column-gap: 16px;
     row-gap: 14px;
   }
@@ -627,10 +617,6 @@ footer {
     white-space: nowrap;
   }
 
-  .header-cta {
-    flex-shrink: 0;
-    white-space: nowrap;
-  }
   .hero-content {
     padding-top: 90px;
     padding-bottom: 90px;
@@ -672,10 +658,6 @@ footer {
   }
   .topbar nav a {
     font-size: 10px;
-  }
-  .header-cta {
-    font-size: 10px;
-    padding: 10px;
   }
 
   .hero-content {
