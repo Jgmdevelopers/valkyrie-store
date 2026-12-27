@@ -989,3 +989,91 @@ for (const ancho of [390, 360]) {
 
   }
 }
+
+for (const modo of ["normal", "demo"]) {
+  for (const ancho of [1440, 768, 390, 360]) {
+    test(`GMS-HF01 | Navegacion persistente | ${modo} | ${ancho}px`, async ({ page }) => {
+      const alto = ancho === 1440 ? 900 : ancho === 768 ? 1024 : ancho === 390 ? 844 : 800;
+
+      await page.setViewportSize({ width: ancho, height: alto });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+
+      await page.goto(new URL(modo === "demo" ? "/?demo=1" : "/", urlBase).href);
+
+      await expect(page.locator("#product-grid .product"))
+        .toHaveCount(modo === "demo" ? 4 : 3);
+
+      const header = page.locator(".topbar");
+      const aviso = page.locator("#demo-notice");
+
+      await expect(header).toBeVisible();
+
+      if (modo === "demo") {
+        await expect(aviso).toBeVisible();
+      } else {
+        await expect(aviso).toBeHidden();
+      }
+
+      const mediciones = [];
+
+      for (const scroll of [700, 1200]) {
+        await page.evaluate(y => {
+          window.scrollTo({ top: y, behavior: "instant" });
+        }, scroll);
+
+        const estado = await header.evaluate(element => ({
+          scroll: window.scrollY,
+          top: element.getBoundingClientRect().top,
+          bottom: element.getBoundingClientRect().bottom
+        }));
+
+        expect(estado.scroll).toBeGreaterThan(0);
+
+        mediciones.push(estado);
+      }
+
+      console.log(modo, ancho, JSON.stringify(mediciones));
+
+      expect(
+        mediciones.every(estado => Math.abs(estado.top) <= 1),
+        "GMS-HF01-STICKY: encabezado fuera del borde superior"
+      ).toBe(true);
+
+      if (modo === "demo") {
+        expect(await aviso.evaluate(element =>
+          element.getBoundingClientRect().bottom <= 1
+        )).toBe(true);
+      }
+
+      for (const destino of [
+        "#catalogo", "#nosotros", "#contacto", "#inicio"
+      ]) {
+        const enlace = header.locator(
+          destino === "#inicio"
+            ? "a.brand"
+            : `nav a[href="${destino}"]`
+        );
+
+        await enlace.click();
+
+        await expect.poll(() =>
+          page.evaluate(() => location.hash)
+        ).toBe(destino);
+
+        await expect.poll(() => page.evaluate(id => {
+          const target = document.querySelector(id);
+          const menu = document.querySelector(".topbar");
+
+          const rect = target.getBoundingClientRect();
+          const limite = menu.getBoundingClientRect().bottom;
+
+          return rect.top >= limite - 1 && rect.top < innerHeight;
+        }, destino)).toBe(true);
+      }
+
+      expect(await page.evaluate(() =>
+        document.documentElement.scrollWidth > innerWidth
+      )).toBe(false);
+    });
+  }
+}
